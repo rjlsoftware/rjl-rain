@@ -74,8 +74,20 @@ function syncReadme(min, gzKb) {
     console.log(`README.md        v${version}, ${sri.slice(0, 19)}..., ${gzKb} KB gzipped${after === before ? ' (unchanged)' : ''}`);
 }
 
+// The copyright year is always the current year: the build stamps it into the banner of the source
+// file (so every generated file inherits it), the README license line and the LICENSE file.
+function stampYear(name, pattern) {
+    const year = String(new Date().getFullYear());
+    const before = read(name);
+    const after = before.replace(pattern, `$1${year}$2`);
+    if (after !== before) write(name, after);
+    return after;
+}
+
 async function build() {
-    const src = read('rjl-rain.js');
+    stampYear('LICENSE', /(Copyright \(c\) )\d{4}( )/);
+    stampYear('README.md', /(\(c\) )\d{4}( RJ Lindelof\.)/);
+    const src = stampYear('rjl-rain.js', /^(\/\*! rjl-rain v[\d.]+ \| MIT License \| \(c\) )\d{4}( RJ Lindelof)/);
     const min = await squeeze(src, false);
     write('rjl-rain.min.js', min);
     const gz = zlib.gzipSync(min, { level: 9 }).length;

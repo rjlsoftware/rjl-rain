@@ -2,6 +2,10 @@
 
 All notable changes to rjl-rain. Version format: Major.Medium.Minor.
 
+## [1.1.6] - 12-05-2026 at 12:23am
+
+- Changed: the build (scripts/build.js) now stamps the current year into the license banner of rjl-rain.js (so the .mjs and both minified files inherit it), the README license line and LICENSE, instead of a hand-typed year. Build tooling only, no package version change.
+
 ## [1.1.5] - 11-11-2026 at 12:30pm
 
 - Changed: GitHub Actions runners pinned to ubuntu-24.04 instead of ubuntu-latest, which removes the Ubuntu 26 migration notice and keeps CI on a known image.
