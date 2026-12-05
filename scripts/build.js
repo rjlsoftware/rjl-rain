@@ -76,9 +76,13 @@ function syncReadme(min, gzKb) {
 
 // The copyright year is always the current year: the build stamps it into the banner of the source
 // file (so every generated file inherits it), the README license line and the LICENSE file.
+// Skipped in CI (GitHub Actions sets CI=true): CI rebuilds to prove the committed files reproduce,
+// and stamping there would fail that diff on the first run of every new year. A local build
+// stamps the year and the commit carries it.
 function stampYear(name, pattern) {
-    const year = String(new Date().getFullYear());
     const before = read(name);
+    if (process.env.CI) return before;
+    const year = String(new Date().getFullYear());
     const after = before.replace(pattern, `$1${year}$2`);
     if (after !== before) write(name, after);
     return after;
