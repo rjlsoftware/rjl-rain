@@ -2,8 +2,8 @@
  * check-test-target.js - refuses to run the browser suite against anything but localhost.
  *
  * Wired as `pretest` (so `npm test` stops before Playwright loads) and as Playwright
- * `globalSetup` (so a direct `npx playwright test` is guarded too). For a deliberate one-off
- * check against a remote host: ALLOW_LIVE_TESTS=1 BASE_URL=https://... npm test
+ * `globalSetup` (so a direct `npx playwright test` is guarded too). There is no live
+ * override (RJ, 11-30-2026); check production with /rjl:verify-prod.
  */
 'use strict';
 
@@ -20,10 +20,6 @@ function checkTestTarget() {
         fail(url, `"${url}" is not a valid URL.`);
     }
     if (!LOOPBACK.has(host)) {
-        if (process.env.ALLOW_LIVE_TESTS === '1') {
-            console.warn(`[check-test-target] ALLOW_LIVE_TESTS=1 - running against ${url}`);
-            return url;
-        }
         fail(url, `Refusing to run tests against the non-loopback host "${host}".`);
     }
     return url;
@@ -37,7 +33,7 @@ function fail(url, reason) {
   Reason:   ${reason}
 
   Run the suite locally:         npm test   (Playwright starts scripts/serve.js itself)
-  For a deliberate remote check: ALLOW_LIVE_TESTS=1 BASE_URL=https://... npm test
+  There is no live override. Check production with /rjl:verify-prod.
 `);
     process.exit(1);
 }
