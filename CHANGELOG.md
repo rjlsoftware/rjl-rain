@@ -6,6 +6,7 @@ All notable changes to rjl-rain. Version format: Major.Medium.Minor.
 
 - Fixed: the year stamp is skipped in CI (`CI=true`). CI rebuilds to prove the committed files reproduce, so stamping there would have failed that diff on the first run of every new year; a local build stamps the year and the commit carries it. Build tooling only, no package version change.
 - Tests (12-12-2026 at 7:18pm): the test-target guard no longer honors ALLOW_LIVE_TESTS - a non-local BASE_URL is always refused (RJ's rule of 11-30-2026). Production checks use /rjl:verify-prod. No site change.
+- Dependencies (12-13-2026 at 7:35pm): `npm audit fix` updated the development tool `terser` (its sourcemap-leak advisory), so `npm audit` now reports 0 advisories (was 1, 0 critical). Verified: `npm run build` produced byte-identical release files, and `npm test` passed (15 unit tests, 22 browser tests, type check). The package is unchanged, so no version was minted and nothing was released.
 
 ## [1.1.6] - 12-05-2026 at 12:23am
 
