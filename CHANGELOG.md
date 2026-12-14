@@ -2,11 +2,17 @@
 
 All notable changes to rjl-rain. Version format: Major.Medium.Minor.
 
+`package.json`, the `VERSION` constant in `rjl-rain.js`, the git tag and npm always carry the last
+PUBLISHED version. An entry numbered above that version is a change to the build, tests or CI that
+did not change the package and was never published. The next release takes the next free number
+after the top entry here, never a number an entry already uses.
+
 ## [1.1.7] - 12-05-2026 at 12:31am
 
 - Fixed: the year stamp is skipped in CI (`CI=true`). CI rebuilds to prove the committed files reproduce, so stamping there would have failed that diff on the first run of every new year; a local build stamps the year and the commit carries it. Build tooling only, no package version change.
 - Tests (12-12-2026 at 7:18pm): the test-target guard no longer honors ALLOW_LIVE_TESTS - a non-local BASE_URL is always refused (RJ's rule of 11-30-2026). Production checks use /rjl:verify-prod. No site change.
 - Dependencies (12-13-2026 at 7:35pm): `npm audit fix` updated the development tool `terser` (its sourcemap-leak advisory), so `npm audit` now reports 0 advisories (was 1, 0 critical). Verified: `npm run build` produced byte-identical release files, and `npm test` passed (15 unit tests, 22 browser tests, type check). The package is unchanged, so no version was minted and nothing was released.
+- Docs (12-14-2026 at 5:03am): the note at the top of this file now explains why the package says 1.1.4 while entries here run to 1.1.7. The published version is 1.1.4 (npm, the `v1.1.4` tag, `package.json` and the library's own `VERSION`); 1.1.5 to 1.1.7 are tooling entries that were not published, so the next release is 1.1.8. No package change.
 
 ## [1.1.6] - 12-05-2026 at 12:23am
 
