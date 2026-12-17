@@ -13,6 +13,7 @@ after the top entry here, never a number an entry already uses.
 - Tests (12-12-2026 at 7:18pm): the test-target guard no longer honors ALLOW_LIVE_TESTS - a non-local BASE_URL is always refused (RJ's rule of 11-30-2026). Production checks use /rjl:verify-prod. No site change.
 - Dependencies (12-13-2026 at 7:35pm): `npm audit fix` updated the development tool `terser` (its sourcemap-leak advisory), so `npm audit` now reports 0 advisories (was 1, 0 critical). Verified: `npm run build` produced byte-identical release files, and `npm test` passed (15 unit tests, 22 browser tests, type check). The package is unchanged, so no version was minted and nothing was released.
 - Docs (12-14-2026 at 5:03am): the note at the top of this file now explains why the package says 1.1.4 while entries here run to 1.1.7. The published version is 1.1.4 (npm, the `v1.1.4` tag, `package.json` and the library's own `VERSION`); 1.1.5 to 1.1.7 are tooling entries that were not published, so the next release is 1.1.8. No package change.
+- Development tools (12-16-2026 at 9:04pm, no version change): `npm audit fix` moved `vite` 8.3.4 -> 8.4.4 for a critical advisory about its development server (GHSA-p4f5-76q4-ffq7). It is a test-runner dependency and never part of the published package; `npm audit` reports 0 again.
 
 ## [1.1.6] - 12-05-2026 at 12:23am
 
